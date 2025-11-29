@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกคะแนนยิง</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="player-select-view" class="view">
+            <h2>เลือกผู้เล่น</h2>
+            <button class="player-btn" onclick="selectPlayer('บาฆอรี')">บาฆอรี</button>
+            <button class="player-btn" onclick="selectPlayer('อัฟนาน')">อัฟนาน</button> 
+            <button class="player-btn" onclick="selectPlayer('ฟัรฮาน่า')">ฟัรฮาน่า</button>
+            <button class="player-btn" onclick="selectPlayer('อาบีกีตอ')">อาบีกีตอ</button>
+        </div>
+
+        <div id="password-view" class="view hidden">
+            <h2 id="password-header">รหัสใช้งานสำหรับ: </h2>
+            <input type="password" id="password-input" placeholder="ป้อนรหัส 4 หลัก">
+            <button onclick="checkPassword()">ยืนยัน</button>
+            <button onclick="showView('player-select-view')">ยกเลิก</button>
+            <p id="password-error" class="error-msg"></p>
+        </div>
+
+        <div id="distance-select-view" class="view hidden">
+            <h2>เลือกระยะการยิง</h2>
+            <div class="distance-buttons">
+                <button onclick="selectDistance('5m')">5m</button>
+                <button onclick="selectDistance('10m')">10m</button>
+                <button onclick="selectDistance('15m')">15m</button>
+                <button onclick="selectDistance('18m')">18m</button>
+            </div>
+            <button onclick="showView('player-select-view')">ย้อนกลับ</button>
+        </div>
+
+        <div id="score-entry-view" class="view hidden">
+            <div class="info-bar">
+                <p>ผู้เล่น: <span id="info-player"></span> | ระยะ: <span id="info-distance"></span></p>
+                <p id="current-date"></p> </div>
+            
+            <h2 id="round-header">บันทึกคะแนน ครั้งที่ 1</h2>
+            
+            <div class="score-grid">
+                <div class="score-grid new-layout">
+                    <div class="score-circle score-11" data-label="เหลือง ++ 11" data-score="11" onclick="recordScore(11, 'เหลือง ++ 11')"></div>
+                    <div class="score-circle score-10" data-label="เหลือง + 10" data-score="10" onclick="recordScore(10, 'เหลือง + 10')"></div>
+                    <div class="score-circle score-9" data-label="เหลือง 9" data-score="9" onclick="recordScore(9, 'เหลือง 9')"></div>
+                    <div class="score-circle score-8" data-label="แดง 8" data-score="8" onclick="recordScore(8, 'แดง 8')"></div>
+                    <div class="score-circle score-7" data-label="ฟ้า 7" data-score="7" onclick="recordScore(7, 'ฟ้า 7')"></div>
+                    <div class="score-circle score-6" data-label="ดำ 6" data-score="6" onclick="recordScore(6, 'ดำ 6')"></div>
+                    <div class="score-circle score-5" data-label="ดำ 5" data-score="5" onclick="recordScore(5, 'ดำ 5')"></div>
+                    <div class="score-circle score-4" data-label="ขาว 4" data-score="4" onclick="recordScore(4, 'ขาว 4')"></div>
+                    <div class="score-circle score-3" data-label="ขาว 3" data-score="3" onclick="recordScore(3, 'ขาว 3')"></div>
+                    <div class="score-circle score-2" data-label="เขียว 2" data-score="2" onclick="recordScore(2, 'เขียว 2')"></div>
+                    <div class="score-circle score-1" data-label="เขียว 1" data-score="1" onclick="recordScore(1, 'เขียว 1')"></div>
+                    <div class="score-circle score-0" data-label="X = 0" data-score="0" onclick="recordScore(0, 'X = 0')"></div>
+                </div>   
+            
+            <p id="last-score-msg">คะแนนที่บันทึก: -</p>
+
+            <div class="control-buttons">
+                <button id="next-btn" onclick="nextRound()" disabled>ถัดไป</button>
+                <button id="back-btn" onclick="prevRound()" disabled>ย้อนกลับ</button>
+                <button id="save-btn" onclick="saveGame()">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

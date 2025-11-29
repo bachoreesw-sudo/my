@@ -1,0 +1,161 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+}
+
+.view {
+    text-align: center;
+}
+
+.hidden {
+    display: none; /* ซ่อนหน้าต่างที่ไม่ถูกใช้งาน */
+}
+
+h2 {
+    color: #333;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* ปุ่มทั่วไป */
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ปุ่มเลือกผู้เล่น */
+.player-btn {
+    background-color: #28a745;
+    margin: 10px;
+    min-width: 120px;
+}
+
+/* รหัส */
+#password-input {
+    padding: 10px;
+    width: 80%;
+    margin: 10px 0 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.error-msg {
+    color: red;
+    margin-top: 10px;
+}
+
+.info-bar {
+    text-align: left;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* ตารางคะแนน (วงกลม) */
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.score-circle {
+    /* เทคนิคการทำให้เป็นวงกลมและมีขนาดเท่ากันใน Grid */
+    width: 100%;
+    padding-top: 100%; 
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    font-size: 1.1em;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ตัวอักษรให้อยู่ตรงกลางของวงกลม */
+.score-circle::before {
+    content: attr(data-label); /* ดึงค่าจาก attribute ใน HTML มาแสดง */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+}
+
+/* สีคะแนนใหม่ตามโจทย์ */
+.score-11 {
+    background-color: #ffcc00; /* เหลืองที่เข้มกว่า/สว่างกว่าเล็กน้อย */
+    color: black;
+}
+.score-10 {
+    background-color: #ffd700; /* เหลือง + (เดิม) */
+    color: black;
+}
+.score-9 {
+    background-color: #ffeb3b; /* เหลือง 9 (เดิม) */
+    color: black;
+}
+.score-8 {
+    background-color: #dc3545; /* แดง */
+    color: white;
+}
+.score-7 {
+    background-color: #007bff; /* ฟ้า */
+    color: white;
+}
+.score-6, .score-5 {
+    background-color: #343a40; /* ดำ */
+    color: white;
+}
+.score-4, .score-3 {
+    background-color: #f8f9fa; /* ขาว */
+    border: 1px solid #ccc;
+    color: black;
+}
+.score-2, .score-1 {
+    background-color: #28a745; /* เขียว */
+    color: white;
+}
+.score-0 {
+    background-color: #6c757d; /* เทา (สำหรับ X) */
+    color: white;
+}
+
+/* ปุ่มควบคุมล่าง */
+.control-buttons {
+    margin-top: 30px;
+}
